@@ -175,7 +175,7 @@ public class formUtama extends javax.swing.JFrame {
 
     private void btnStokActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnStokActionPerformed
 
-        JOptionPane.showMessageDialog(null, "Membuka form Kelola Stok...");
+      new formStok().setVisible(true);
     }//GEN-LAST:event_btnStokActionPerformed
 
     private void btnKematianActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKematianActionPerformed

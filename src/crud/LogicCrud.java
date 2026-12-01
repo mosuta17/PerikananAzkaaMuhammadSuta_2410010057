@@ -8,6 +8,7 @@ import javax.swing.JOptionPane;
 import java.sql.ResultSet;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.JComboBox;
 
 public class LogicCrud {
 
@@ -443,6 +444,64 @@ public void tampilUser(JTable tabel) {
     } catch (Exception e) {
         JOptionPane.showMessageDialog(null, e.getMessage());
         System.out.println("Gagal menampilkan data user!");
+    }
+}
+
+// Mengisi JComboBox dengan format "id_kolam - nama_kolam"
+public void isiComboKolam(JComboBox<String> combo) {
+    combo.removeAllItems();
+    try {
+        String sqlkolam = "SELECT id_kolam, nama_kolam FROM kolam ORDER BY id_kolam ASC";
+        PreparedStatement ambil = this.koneksi.prepareStatement(sqlkolam);
+        ResultSet hasil = ambil.executeQuery();
+        
+        while (hasil.next()) {
+            String item = hasil.getInt("id_kolam") + " - " + hasil.getString("nama_kolam");
+            combo.addItem(item);
+        }
+        
+        hasil.close();
+        ambil.close();
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(null, e.getMessage());
+        System.out.println("Gagal memuat daftar kolam!");
+    }
+}
+
+// Menampilkan data STOK_IKAN beserta nama_kolam ke Table
+public void tampilStok(JTable tabel) {
+    DefaultTableModel model = new DefaultTableModel();
+    model.addColumn("ID Stok");
+    model.addColumn("ID Kolam");
+    model.addColumn("Nama Kolam");
+    model.addColumn("Jumlah Ikan");
+    model.addColumn("Tanggal Update");
+    
+    try {
+        String sqltampil = "SELECT stok_ikan.id_stok, stok_ikan.id_kolam, kolam.nama_kolam, "
+                       + "stok_ikan.jumlah_ikan, stok_ikan.tanggal_update "
+                       + "FROM stok_ikan "
+                       + "LEFT JOIN kolam ON stok_ikan.id_kolam = kolam.id_kolam "
+                       + "ORDER BY stok_ikan.id_stok ASC";
+        PreparedStatement ambil = this.koneksi.prepareStatement(sqltampil);
+        ResultSet hasil = ambil.executeQuery();
+        
+        while (hasil.next()) {
+            model.addRow(new Object[]{
+                hasil.getInt("id_stok"),
+                hasil.getInt("id_kolam"),
+                hasil.getString("nama_kolam"),
+                hasil.getInt("jumlah_ikan"),
+                hasil.getString("tanggal_update")
+            });
+        }
+        
+        tabel.setModel(model);
+        hasil.close();
+        ambil.close();
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(null, e.getMessage());
+        System.out.println("Gagal menampilkan data stok ikan!");
     }
 }
 
