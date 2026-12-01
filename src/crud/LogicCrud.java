@@ -5,6 +5,7 @@ import java.sql.Driver;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import javax.swing.JOptionPane;
+import java.sql.ResultSet;
 
 
 public class LogicCrud {
@@ -352,6 +353,30 @@ public void hapustransaksi(int idTransaksi) {
         JOptionPane.showMessageDialog(null, e.getMessage());
         System.out.println("Data transaksi gagal dihapus coy!");
     }
+}
+
+// ==================== LOGIN ====================
+// Mengecek username dan password, lalu mengembalikan role ("admin" atau "karyawan")
+public String cekLogin(String username, String password) {
+    String role = "";
+    try {
+        String sqllogin = "SELECT * FROM users WHERE username = ? AND password = ?";
+        PreparedStatement ambil = this.koneksi.prepareStatement(sqllogin);
+        ambil.setString(1, username);
+        ambil.setString(2, password);
+
+        ResultSet hasil = ambil.executeQuery();
+        if (hasil.next()) {
+            role = hasil.getString("role");
+        }
+
+        hasil.close();
+        ambil.close();
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(null, e.getMessage());
+        System.out.println("Gagal mengecek login!");
+    }
+    return role;
 }
 
 }

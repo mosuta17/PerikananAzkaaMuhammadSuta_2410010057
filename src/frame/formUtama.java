@@ -1,22 +1,26 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package frame;
+import javax.swing.JOptionPane;
 
-/**
- *
- * @author Axioo Pongo
- */
+
+
+
 public class formUtama extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(formUtama.class.getName());
+    String roleUser = "";
 
-    /**
-     * Creates new form formUtama
-     */
+    // Constructor bawaan
     public formUtama() {
         initComponents();
+        this.setLocationRelativeTo(null);
+    }
+
+    // Constructor baru yang menerima role dari formLogin
+    public formUtama(String role) {
+        initComponents();
+        this.setLocationRelativeTo(null);
+        this.roleUser = role;
+        JOptionPane.showMessageDialog(null, "Berhasil Masuk! Anda login sebagai: " + role);
     }
 
     /**
