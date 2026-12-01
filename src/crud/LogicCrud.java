@@ -413,6 +413,39 @@ public void tampilHarga(JTable tabel) {
     }
 }
 
+// Menampilkan semua data USER ke komponen Table
+public void tampilUser(JTable tabel) {
+    DefaultTableModel model = new DefaultTableModel();
+    model.addColumn("ID User");
+    model.addColumn("Nama");
+    model.addColumn("Username");
+    model.addColumn("Password");
+    model.addColumn("Role");
+    
+    try {
+        String sqltampil = "SELECT * FROM users ORDER BY id_users ASC";
+        PreparedStatement ambil = this.koneksi.prepareStatement(sqltampil);
+        ResultSet hasil = ambil.executeQuery();
+        
+        while (hasil.next()) {
+            model.addRow(new Object[]{
+                hasil.getInt("id_users"),
+                hasil.getString("nama"),
+                hasil.getString("username"),
+                hasil.getString("password"),
+                hasil.getString("role")
+            });
+        }
+        
+        tabel.setModel(model);
+        hasil.close();
+        ambil.close();
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(null, e.getMessage());
+        System.out.println("Gagal menampilkan data user!");
+    }
+}
+
 // ==================== LOGIN ====================
 // Mengecek username dan password, lalu mengembalikan role ("admin" atau "karyawan")
     public String cekLogin(String username, String password) {
