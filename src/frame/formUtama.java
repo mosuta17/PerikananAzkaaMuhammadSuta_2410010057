@@ -180,7 +180,7 @@ public class formUtama extends javax.swing.JFrame {
 
     private void btnKematianActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKematianActionPerformed
 
-        JOptionPane.showMessageDialog(null, "Membuka form Kelola Kematian...");
+       new formKematian().setVisible(true);
     }//GEN-LAST:event_btnKematianActionPerformed
 
     private void btnTransaksiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTransaksiActionPerformed

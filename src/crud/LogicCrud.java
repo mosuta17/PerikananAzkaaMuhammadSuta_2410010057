@@ -505,6 +505,43 @@ public void tampilStok(JTable tabel) {
     }
 }
 
+// Menampilkan data KEMATIAN_IKAN beserta nama_kolam ke Table
+public void tampilKematian(JTable tabel) {
+    DefaultTableModel model = new DefaultTableModel();
+    model.addColumn("ID Kematian");
+    model.addColumn("ID Kolam");
+    model.addColumn("Nama Kolam");
+    model.addColumn("Jumlah Ikan Mati");
+    model.addColumn("Tanggal");
+    
+    try {
+        String sqltampil = "SELECT kematian_ikan.id_kematian, kematian_ikan.id_kolam, kolam.nama_kolam, "
+                       + "kematian_ikan.jumlah_ikan, kematian_ikan.tanggal "
+                       + "FROM kematian_ikan "
+                       + "LEFT JOIN kolam ON kematian_ikan.id_kolam = kolam.id_kolam "
+                       + "ORDER BY kematian_ikan.id_kematian ASC";
+        PreparedStatement ambil = this.koneksi.prepareStatement(sqltampil);
+        ResultSet hasil = ambil.executeQuery();
+        
+        while (hasil.next()) {
+            model.addRow(new Object[]{
+                hasil.getInt("id_kematian"),
+                hasil.getInt("id_kolam"),
+                hasil.getString("nama_kolam"),
+                hasil.getInt("jumlah_ikan"),
+                hasil.getString("tanggal")
+            });
+        }
+        
+        tabel.setModel(model);
+        hasil.close();
+        ambil.close();
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(null, e.getMessage());
+        System.out.println("Gagal menampilkan data kematian ikan!");
+    }
+}
+
 // ==================== LOGIN ====================
 // Mengecek username dan password, lalu mengembalikan role ("admin" atau "karyawan")
     public String cekLogin(String username, String password) {
