@@ -75,13 +75,13 @@ public class formLogin extends javax.swing.JFrame {
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap(55, Short.MAX_VALUE)
+                .addContainerGap(46, Short.MAX_VALUE)
                 .addComponent(jLabel1)
                 .addGap(31, 31, 31)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtUsername, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel2))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 9, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 18, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(txtPassword, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel3))
@@ -94,23 +94,23 @@ public class formLogin extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoginActionPerformed
-                                            
-    String user = txtUsername.getText();
-    String pass = String.valueOf(txtPassword.getPassword());
 
-    if (user.equals("") || pass.equals("")) {
-        JOptionPane.showMessageDialog(null, "Username dan Password wajib diisi!");
-    } else {
-        String role = crud.cekLogin(user, pass);
+        String user = txtUsername.getText();
+        String pass = String.valueOf(txtPassword.getPassword());
 
-        if (role.equals("")) {
-            JOptionPane.showMessageDialog(null, "Username atau Password salah!");
+        if (user.equals("") || pass.equals("")) {
+            JOptionPane.showMessageDialog(null, "Username dan Password wajib diisi!");
         } else {
-            JOptionPane.showMessageDialog(null, "Login Berhasil sebagai " + role);
-            new formUtama(role).setVisible(true);
-            this.dispose();
+            String role = crud.cekLogin(user, pass);
+
+            if (role.equals("")) {
+                JOptionPane.showMessageDialog(null, "Username atau Password salah!");
+            } else {
+                JOptionPane.showMessageDialog(null, "Login Berhasil sebagai " + role);
+                new formUtama(role, user).setVisible(true);
+                this.dispose();
+            }
         }
-    }
     }//GEN-LAST:event_btnLoginActionPerformed
 
     /**

@@ -1,26 +1,45 @@
 package frame;
+
 import javax.swing.JOptionPane;
 
-
-
-
 public class formUtama extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(formUtama.class.getName());
     String roleUser = "";
+    String namaUserLogin = "";
 
-    // Constructor bawaan
     public formUtama() {
         initComponents();
         this.setLocationRelativeTo(null);
+        aturHakAkses();
     }
 
-    // Constructor baru yang menerima role dari formLogin
-    public formUtama(String role) {
+    public formUtama(String role, String username) {
         initComponents();
         this.setLocationRelativeTo(null);
         this.roleUser = role;
-        JOptionPane.showMessageDialog(null, "Berhasil Masuk! Anda login sebagai: " + role);
+        this.namaUserLogin = username;
+        lblStatus.setText("Login sebagai: " + namaUserLogin + " (" + roleUser + ")");
+        aturHakAkses();
+    }
+
+    private void aturHakAkses() {
+        if (roleUser.equalsIgnoreCase("admin")) {
+            btnUser.setEnabled(true);
+            btnKolam.setEnabled(true);
+            btnHarga.setEnabled(true);
+            btnStok.setEnabled(true);
+            btnKematian.setEnabled(true);
+            btnTransaksi.setEnabled(true);
+        } else {
+            // Role karyawan: fitur khusus admin dikunci (tampil abu-abu)
+            btnUser.setEnabled(false);
+            btnKolam.setEnabled(false);
+            btnHarga.setEnabled(false);
+            btnStok.setEnabled(false);
+            btnKematian.setEnabled(true);
+            btnTransaksi.setEnabled(true);
+        }
     }
 
     /**
@@ -32,21 +51,144 @@ public class formUtama extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jLabel1 = new javax.swing.JLabel();
+        lblStatus = new javax.swing.JLabel();
+        btnUser = new javax.swing.JButton();
+        btnKolam = new javax.swing.JButton();
+        btnHarga = new javax.swing.JButton();
+        btnStok = new javax.swing.JButton();
+        btnKematian = new javax.swing.JButton();
+        btnTransaksi = new javax.swing.JButton();
+        btnLogout = new javax.swing.JButton();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel1.setText("MENU UTAMA - APLIKASI PERIKANAN");
+
+        lblStatus.setText("Status: -");
+
+        btnUser.setText("Kelola User");
+        btnUser.addActionListener(this::btnUserActionPerformed);
+
+        btnKolam.setText("Data Kolam");
+        btnKolam.addActionListener(this::btnKolamActionPerformed);
+
+        btnHarga.setText("Harga Ikan");
+        btnHarga.addActionListener(this::btnHargaActionPerformed);
+
+        btnStok.setText("Stok Ikan");
+        btnStok.addActionListener(this::btnStokActionPerformed);
+
+        btnKematian.setText("Kematian Ikan");
+        btnKematian.addActionListener(this::btnKematianActionPerformed);
+
+        btnTransaksi.setText("Transaksi Penjualan");
+        btnTransaksi.addActionListener(this::btnTransaksiActionPerformed);
+
+        btnLogout.setFont(new java.awt.Font("Segoe UI", 3, 8)); // NOI18N
+        btnLogout.setForeground(new java.awt.Color(255, 0, 0));
+        btnLogout.setText("Logout");
+        btnLogout.addActionListener(this::btnLogoutActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(btnStok, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(btnKematian, javax.swing.GroupLayout.DEFAULT_SIZE, 138, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(btnTransaksi)
+                        .addGap(33, 33, 33))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(jLabel1)
+                        .addGap(60, 60, 60))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(btnUser, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(btnKolam, javax.swing.GroupLayout.PREFERRED_SIZE, 138, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(12, 12, 12)
+                                .addComponent(btnHarga, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(0, 0, Short.MAX_VALUE)
+                                .addComponent(btnLogout, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(31, 31, 31))))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(lblStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(21, 21, 21))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblStatus)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnLogout)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 30, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(btnHarga, javax.swing.GroupLayout.DEFAULT_SIZE, 58, Short.MAX_VALUE)
+                    .addComponent(btnKolam, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnUser, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(53, 53, 53)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnKematian, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnTransaksi, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnStok, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(48, 48, 48))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnKolamActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKolamActionPerformed
+
+        JOptionPane.showMessageDialog(null, "Membuka form Kelola User...");
+    }//GEN-LAST:event_btnKolamActionPerformed
+
+    private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
+
+        int pilih = JOptionPane.showConfirmDialog(null, "Yakin mau logout?", "Konfirmasi", JOptionPane.YES_NO_OPTION);
+        if (pilih == JOptionPane.YES_OPTION) {
+            new formLogin().setVisible(true);
+            this.dispose();
+        }
+    }//GEN-LAST:event_btnLogoutActionPerformed
+
+    private void btnUserActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUserActionPerformed
+
+        JOptionPane.showMessageDialog(null, "Membuka form Kelola User...");
+    }//GEN-LAST:event_btnUserActionPerformed
+
+    private void btnHargaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHargaActionPerformed
+        
+        JOptionPane.showMessageDialog(null, "Membuka form Kelola Harga...");
+    }//GEN-LAST:event_btnHargaActionPerformed
+
+    private void btnStokActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnStokActionPerformed
+        
+        JOptionPane.showMessageDialog(null, "Membuka form Kelola Stok...");
+    }//GEN-LAST:event_btnStokActionPerformed
+
+    private void btnKematianActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKematianActionPerformed
+      
+        JOptionPane.showMessageDialog(null, "Membuka form Kelola Kematian...");
+    }//GEN-LAST:event_btnKematianActionPerformed
+
+    private void btnTransaksiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTransaksiActionPerformed
+        
+        JOptionPane.showMessageDialog(null, "Membuka form Kelola Transaksi...");
+    }//GEN-LAST:event_btnTransaksiActionPerformed
 
     /**
      * @param args the command line arguments
@@ -74,5 +216,14 @@ public class formUtama extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnHarga;
+    private javax.swing.JButton btnKematian;
+    private javax.swing.JButton btnKolam;
+    private javax.swing.JButton btnLogout;
+    private javax.swing.JButton btnStok;
+    private javax.swing.JButton btnTransaksi;
+    private javax.swing.JButton btnUser;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel lblStatus;
     // End of variables declaration//GEN-END:variables
 }
