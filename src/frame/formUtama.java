@@ -153,7 +153,7 @@ public class formUtama extends javax.swing.JFrame {
 
     private void btnKolamActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKolamActionPerformed
 
-        JOptionPane.showMessageDialog(null, "Membuka form Kelola User...");
+        new formKolam().setVisible(true); //formKolam tida perlu lagi untuk import2 karena masih satu package dengan formUtama
     }//GEN-LAST:event_btnKolamActionPerformed
 
     private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
@@ -171,22 +171,22 @@ public class formUtama extends javax.swing.JFrame {
     }//GEN-LAST:event_btnUserActionPerformed
 
     private void btnHargaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHargaActionPerformed
-        
+
         JOptionPane.showMessageDialog(null, "Membuka form Kelola Harga...");
     }//GEN-LAST:event_btnHargaActionPerformed
 
     private void btnStokActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnStokActionPerformed
-        
+
         JOptionPane.showMessageDialog(null, "Membuka form Kelola Stok...");
     }//GEN-LAST:event_btnStokActionPerformed
 
     private void btnKematianActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKematianActionPerformed
-      
+
         JOptionPane.showMessageDialog(null, "Membuka form Kelola Kematian...");
     }//GEN-LAST:event_btnKematianActionPerformed
 
     private void btnTransaksiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTransaksiActionPerformed
-        
+
         JOptionPane.showMessageDialog(null, "Membuka form Kelola Transaksi...");
     }//GEN-LAST:event_btnTransaksiActionPerformed
 
