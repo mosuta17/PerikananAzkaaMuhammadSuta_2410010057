@@ -357,7 +357,7 @@ public class LogicCrud {
     }
 
 // ==================== READ / TAMPIL DATA ====================
-// Menampilkan semua data kolam ke komponen Table
+// Menampilkan semua data KOLAM ke komponen Table
     public void tampilKolam(JTable tabel) {
         DefaultTableModel model = new DefaultTableModel();
         model.addColumn("ID Kolam");
@@ -383,6 +383,35 @@ public class LogicCrud {
             System.out.println("Gagal menampilkan data kolam!");
         }
     }
+    
+    // Menampilkan semua data HARGA ikan ke komponen Table
+public void tampilHarga(JTable tabel) {
+    DefaultTableModel model = new DefaultTableModel();
+    model.addColumn("ID Harga");
+    model.addColumn("Harga per Kg");
+    model.addColumn("Tanggal Berlaku");
+    
+    try {
+        String sqltampil = "SELECT * FROM harga_ikan ORDER BY id_harga ASC";
+        PreparedStatement ambil = this.koneksi.prepareStatement(sqltampil);
+        ResultSet hasil = ambil.executeQuery();
+        
+        while (hasil.next()) {
+            model.addRow(new Object[]{
+                hasil.getInt("id_harga"),
+                hasil.getDouble("harga_perkg"),
+                hasil.getString("tanggal_berlaku")
+            });
+        }
+        
+        tabel.setModel(model);
+        hasil.close();
+        ambil.close();
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(null, e.getMessage());
+        System.out.println("Gagal menampilkan data harga ikan!");
+    }
+}
 
 // ==================== LOGIN ====================
 // Mengecek username dan password, lalu mengembalikan role ("admin" atau "karyawan")

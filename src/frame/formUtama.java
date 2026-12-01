@@ -172,7 +172,7 @@ public class formUtama extends javax.swing.JFrame {
 
     private void btnHargaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHargaActionPerformed
 
-        JOptionPane.showMessageDialog(null, "Membuka form Kelola Harga...");
+        new formHarga().setVisible(true);
     }//GEN-LAST:event_btnHargaActionPerformed
 
     private void btnStokActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnStokActionPerformed
