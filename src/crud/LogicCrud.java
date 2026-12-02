@@ -4,11 +4,11 @@ import java.sql.Connection;
 import java.sql.Driver;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
-import javax.swing.JOptionPane;
 import java.sql.ResultSet;
+import javax.swing.JComboBox;
+import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
-import javax.swing.JComboBox;
 
 public class LogicCrud {
 
@@ -28,18 +28,82 @@ public class LogicCrud {
             System.out.println("Gagal Dikoneksikan...");
         }
     }
-//==================== Simpan (create) ====================
-// Menyimpan satu data user ke tabel users
 
+    // ==================== HELPER HARGA TERKINI & STOK (1 IKAN = 1 KG) ====================
+    public double getHargaTerkini() {
+        double harga = 0;
+        try {
+            String sql = "SELECT harga_perkg FROM harga_ikan ORDER BY tanggal_berlaku DESC, id_harga DESC LIMIT 1";
+            PreparedStatement ps = this.koneksi.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                harga = rs.getDouble("harga_perkg");
+            }
+            rs.close();
+            ps.close();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, e.getMessage());
+        }
+        return harga;
+    }
+
+    public int getIdHargaTerkini() {
+        int idHarga = 0;
+        try {
+            String sql = "SELECT id_harga FROM harga_ikan ORDER BY tanggal_berlaku DESC, id_harga DESC LIMIT 1";
+            PreparedStatement ps = this.koneksi.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                idHarga = rs.getInt("id_harga");
+            }
+            rs.close();
+            ps.close();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, e.getMessage());
+        }
+        return idHarga;
+    }
+
+    private int konversiKgKeEkor(double jumlahKg) {
+        return (int) Math.round(jumlahKg);
+    }
+
+    private void ubahStokByIdStok(int idStok, int selisihEkor) {
+        try {
+            String sql = "UPDATE stok_ikan SET jumlah_ikan = jumlah_ikan + ?, tanggal_update = NOW() WHERE id_stok = ?";
+            PreparedStatement ps = this.koneksi.prepareStatement(sql);
+            ps.setInt(1, selisihEkor);
+            ps.setInt(2, idStok);
+            ps.executeUpdate();
+            ps.close();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, e.getMessage());
+        }
+    }
+
+    private void ubahStokByIdKolam(int idKolam, int selisihEkor) {
+        try {
+            String sql = "UPDATE stok_ikan SET jumlah_ikan = jumlah_ikan + ?, tanggal_update = NOW() WHERE id_kolam = ?";
+            PreparedStatement ps = this.koneksi.prepareStatement(sql);
+            ps.setInt(1, selisihEkor);
+            ps.setInt(2, idKolam);
+            ps.executeUpdate();
+            ps.close();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, e.getMessage());
+        }
+    }
+
+    // ==================== SIMPAN (CREATE) ====================
     public void simpanuser(String nm, String usr, String pw, String rl) {
         try {
             String sqlsimpan = "INSERT INTO users (nama, username, password, role) VALUES (?, ?, ?, ?)";
 
             PreparedStatement simpan = this.koneksi.prepareStatement(sqlsimpan);
-            simpan.setString(1, nm); // Mengisi nama
-            simpan.setString(2, usr); // Mengisi username
-            simpan.setString(3, pw);  // Mengisi password
-            simpan.setString(4, rl);  // Mengisi role (masukkan "admin" atau "karyawan")
+            simpan.setString(1, nm);
+            simpan.setString(2, usr);
+            simpan.setString(3, pw);
+            simpan.setString(4, rl);
 
             simpan.executeUpdate();
             JOptionPane.showMessageDialog(null, "Data user berhasil disimpan coy!");
@@ -49,7 +113,6 @@ public class LogicCrud {
         }
     }
 
-// Menyimpan satu data kolam ke tabel kolam
     public void simpankolam(String namaKolam) {
         try {
             String sqlsimpan = "INSERT INTO kolam (nama_kolam) VALUES (?)";
@@ -65,14 +128,13 @@ public class LogicCrud {
         }
     }
 
-    // Menyimpan data harga ikan baru ke tabel harga_ikan
     public void simpanharga(double hargaPerKg, String tanggalBerlaku) {
         try {
             String sqlsimpan = "INSERT INTO harga_ikan (harga_perkg, tanggal_berlaku) VALUES (?, ?)";
 
             PreparedStatement simpan = this.koneksi.prepareStatement(sqlsimpan);
             simpan.setDouble(1, hargaPerKg);
-            simpan.setString(2, tanggalBerlaku); // Format tanggal MySQL: "YYYY-MM-DD"
+            simpan.setString(2, tanggalBerlaku);
 
             simpan.executeUpdate();
             JOptionPane.showMessageDialog(null, "Data harga ikan berhasil disimpan coy!");
@@ -82,7 +144,6 @@ public class LogicCrud {
         }
     }
 
-    // Menyimpan data stok ikan ke tabel stok_ikan
     public void simpanstok(int idKolam, int jumlahIkan, String tanggalUpdate) {
         try {
             String sqlsimpan = "INSERT INTO stok_ikan (id_kolam, jumlah_ikan, tanggal_update) VALUES (?, ?, ?)";
@@ -90,7 +151,7 @@ public class LogicCrud {
             PreparedStatement simpan = this.koneksi.prepareStatement(sqlsimpan);
             simpan.setInt(1, idKolam);
             simpan.setInt(2, jumlahIkan);
-            simpan.setString(3, tanggalUpdate); // Format datetime: "YYYY-MM-DD HH:MM:SS" (contoh: "2026-11-04 10:00:00")
+            simpan.setString(3, tanggalUpdate);
 
             simpan.executeUpdate();
             JOptionPane.showMessageDialog(null, "Data stok ikan berhasil disimpan coy!");
@@ -100,7 +161,6 @@ public class LogicCrud {
         }
     }
 
-    // Menyimpan data kematian ikan ke tabel kematian_ikan
     public void simpankematian(int idKolam, int jumlahIkanMati, String tanggal) {
         try {
             String sqlsimpan = "INSERT INTO kematian_ikan (id_kolam, jumlah_ikan, tanggal) VALUES (?, ?, ?)";
@@ -108,34 +168,39 @@ public class LogicCrud {
             PreparedStatement simpan = this.koneksi.prepareStatement(sqlsimpan);
             simpan.setInt(1, idKolam);
             simpan.setInt(2, jumlahIkanMati);
-            simpan.setString(3, tanggal); // Format datetime: "YYYY-MM-DD HH:MM:SS"
+            simpan.setString(3, tanggal);
 
             simpan.executeUpdate();
-            JOptionPane.showMessageDialog(null, "Data kematian ikan berhasil disimpan coy!");
+            ubahStokByIdKolam(idKolam, -jumlahIkanMati);
+            JOptionPane.showMessageDialog(null, "Data kematian ikan berhasil disimpan & stok diperbarui!");
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e.getMessage());
             System.out.println("Data kematian ikan gagal disimpan coy!");
         }
     }
 
-    // Menyimpan data transaksi penjualan ke tabel transaksi
     public void simpantransaksi(int idUsers, int idStok, int idHarga, int idKolam, String tanggal, double jumlahKg, double harga, double total) {
         try {
+            int hargaIdFix = (idHarga > 0) ? idHarga : getIdHargaTerkini();
+            double hargaFix = (harga > 0) ? harga : getHargaTerkini();
+            double totalFix = (total > 0) ? total : (jumlahKg * hargaFix);
+
             String sqlsimpan = "INSERT INTO transaksi (id_users, id_stok, id_harga, id_kolam, tanggal, jumlah_kg, harga, total)"
                     + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
             PreparedStatement simpan = this.koneksi.prepareStatement(sqlsimpan);
             simpan.setInt(1, idUsers);
             simpan.setInt(2, idStok);
-            simpan.setInt(3, idHarga);
+            simpan.setInt(3, hargaIdFix);
             simpan.setInt(4, idKolam);
-            simpan.setString(5, tanggal); // Format datetime: "YYYY-MM-DD HH:MM:SS"
+            simpan.setString(5, tanggal);
             simpan.setDouble(6, jumlahKg);
-            simpan.setDouble(7, harga);
-            simpan.setDouble(8, total);
+            simpan.setDouble(7, hargaFix);
+            simpan.setDouble(8, totalFix);
 
             simpan.executeUpdate();
-            JOptionPane.showMessageDialog(null, "Data transaksi berhasil disimpan coy!");
+            ubahStokByIdStok(idStok, -konversiKgKeEkor(jumlahKg));
+            JOptionPane.showMessageDialog(null, "Data transaksi berhasil disimpan & stok berkurang!");
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e.getMessage());
             System.out.println("Data transaksi gagal disimpan coy!");
@@ -143,7 +208,6 @@ public class LogicCrud {
     }
 
     // ==================== EDIT (UPDATE) ====================
-// Mengubah data user berdasarkan id_users
     public void edituser(int idUsers, String nm, String usr, String pw, String rl) {
         try {
             String sqledit = "UPDATE users SET nama = ?, username = ?, password = ?, role = ? WHERE id_users = ?";
@@ -163,7 +227,6 @@ public class LogicCrud {
         }
     }
 
-// Mengubah nama kolam berdasarkan id_kolam
     public void editkolam(int idKolam, String namaKolam) {
         try {
             String sqledit = "UPDATE kolam SET nama_kolam = ? WHERE id_kolam = ?";
@@ -180,14 +243,13 @@ public class LogicCrud {
         }
     }
 
-// Mengubah data harga ikan berdasarkan id_harga
     public void editharga(int idHarga, double hargaPerKg, String tanggalBerlaku) {
         try {
             String sqledit = "UPDATE harga_ikan SET harga_perkg = ?, tanggal_berlaku = ? WHERE id_harga = ?";
 
             PreparedStatement ubah = this.koneksi.prepareStatement(sqledit);
             ubah.setDouble(1, hargaPerKg);
-            ubah.setString(2, tanggalBerlaku); // Format tanggal MySQL: "YYYY-MM-DD"
+            ubah.setString(2, tanggalBerlaku);
             ubah.setInt(3, idHarga);
 
             ubah.executeUpdate();
@@ -198,7 +260,6 @@ public class LogicCrud {
         }
     }
 
-// Mengubah data stok ikan berdasarkan id_stok
     public void editstok(int idStok, int idKolam, int jumlahIkan, String tanggalUpdate) {
         try {
             String sqledit = "UPDATE stok_ikan SET id_kolam = ?, jumlah_ikan = ?, tanggal_update = ? WHERE id_stok = ?";
@@ -206,7 +267,7 @@ public class LogicCrud {
             PreparedStatement ubah = this.koneksi.prepareStatement(sqledit);
             ubah.setInt(1, idKolam);
             ubah.setInt(2, jumlahIkan);
-            ubah.setString(3, tanggalUpdate); // Format datetime: "YYYY-MM-DD HH:MM:SS"
+            ubah.setString(3, tanggalUpdate);
             ubah.setInt(4, idStok);
 
             ubah.executeUpdate();
@@ -217,51 +278,88 @@ public class LogicCrud {
         }
     }
 
-// Mengubah data kematian ikan berdasarkan id_kematian
     public void editkematian(int idKematian, int idKolam, int jumlahIkanMati, String tanggal) {
         try {
-            String sqledit = "UPDATE kematian_ikan SET id_kolam = ?, jumlah_ikan = ?, tanggal = ? WHERE id_kematian = ?";
+            int idKolamLama = 0;
+            int jumlahLama = 0;
+            String sqlLama = "SELECT id_kolam, jumlah_ikan FROM kematian_ikan WHERE id_kematian = ?";
+            PreparedStatement psLama = this.koneksi.prepareStatement(sqlLama);
+            psLama.setInt(1, idKematian);
+            ResultSet rsLama = psLama.executeQuery();
+            if (rsLama.next()) {
+                idKolamLama = rsLama.getInt("id_kolam");
+                jumlahLama = rsLama.getInt("jumlah_ikan");
+            }
+            rsLama.close();
+            psLama.close();
 
+            String sqledit = "UPDATE kematian_ikan SET id_kolam = ?, jumlah_ikan = ?, tanggal = ? WHERE id_kematian = ?";
             PreparedStatement ubah = this.koneksi.prepareStatement(sqledit);
             ubah.setInt(1, idKolam);
             ubah.setInt(2, jumlahIkanMati);
-            ubah.setString(3, tanggal); // Format datetime: "YYYY-MM-DD HH:MM:SS"
+            ubah.setString(3, tanggal);
             ubah.setInt(4, idKematian);
-
             ubah.executeUpdate();
-            JOptionPane.showMessageDialog(null, "Data kematian ikan berhasil diubah coy!");
+            ubah.close();
+
+            if (idKolamLama > 0) {
+                ubahStokByIdKolam(idKolamLama, jumlahLama);
+            }
+            ubahStokByIdKolam(idKolam, -jumlahIkanMati);
+
+            JOptionPane.showMessageDialog(null, "Data kematian ikan berhasil diubah & stok disesuaikan!");
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e.getMessage());
             System.out.println("Data kematian ikan gagal diubah coy!");
         }
     }
 
-// Mengubah data transaksi berdasarkan id_transaksi
     public void edittransaksi(int idTransaksi, int idUsers, int idStok, int idHarga, int idKolam, String tanggal, double jumlahKg, double harga, double total) {
         try {
-            String sqledit = "UPDATE transaksi SET id_users = ?, id_stok = ?, id_harga = ?, id_kolam = ?, tanggal = ?, jumlah_kg = ?, harga = ?, total = ? WHERE id_transaksi = ?";
+            int idStokLama = 0;
+            double jumlahKgLama = 0;
+            String sqlLama = "SELECT id_stok, jumlah_kg FROM transaksi WHERE id_transaksi = ?";
+            PreparedStatement psLama = this.koneksi.prepareStatement(sqlLama);
+            psLama.setInt(1, idTransaksi);
+            ResultSet rsLama = psLama.executeQuery();
+            if (rsLama.next()) {
+                idStokLama = rsLama.getInt("id_stok");
+                jumlahKgLama = rsLama.getDouble("jumlah_kg");
+            }
+            rsLama.close();
+            psLama.close();
 
+            int hargaIdFix = (idHarga > 0) ? idHarga : getIdHargaTerkini();
+            double hargaFix = (harga > 0) ? harga : getHargaTerkini();
+            double totalFix = (total > 0) ? total : (jumlahKg * hargaFix);
+
+            String sqledit = "UPDATE transaksi SET id_users = ?, id_stok = ?, id_harga = ?, id_kolam = ?, tanggal = ?, jumlah_kg = ?, harga = ?, total = ? WHERE id_transaksi = ?";
             PreparedStatement ubah = this.koneksi.prepareStatement(sqledit);
             ubah.setInt(1, idUsers);
             ubah.setInt(2, idStok);
-            ubah.setInt(3, idHarga);
+            ubah.setInt(3, hargaIdFix);
             ubah.setInt(4, idKolam);
-            ubah.setString(5, tanggal); // Format datetime: "YYYY-MM-DD HH:MM:SS"
+            ubah.setString(5, tanggal);
             ubah.setDouble(6, jumlahKg);
-            ubah.setDouble(7, harga);
-            ubah.setDouble(8, total);
+            ubah.setDouble(7, hargaFix);
+            ubah.setDouble(8, totalFix);
             ubah.setInt(9, idTransaksi);
-
             ubah.executeUpdate();
-            JOptionPane.showMessageDialog(null, "Data transaksi berhasil diubah coy!");
+            ubah.close();
+
+            if (idStokLama > 0) {
+                ubahStokByIdStok(idStokLama, konversiKgKeEkor(jumlahKgLama));
+            }
+            ubahStokByIdStok(idStok, -konversiKgKeEkor(jumlahKg));
+
+            JOptionPane.showMessageDialog(null, "Data transaksi berhasil diubah & stok disesuaikan!");
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e.getMessage());
             System.out.println("Data transaksi gagal diubah coy!");
         }
     }
 
-// ==================== DELETE ====================
-// Menghapus data user berdasarkan id_users
+    // ==================== DELETE ====================
     public void hapususer(int idUsers) {
         try {
             String sqlhapus = "DELETE FROM users WHERE id_users = ?";
@@ -277,7 +375,6 @@ public class LogicCrud {
         }
     }
 
-// Menghapus data kolam berdasarkan id_kolam
     public void hapuskolam(int idKolam) {
         try {
             String sqlhapus = "DELETE FROM kolam WHERE id_kolam = ?";
@@ -293,7 +390,6 @@ public class LogicCrud {
         }
     }
 
-// Menghapus data harga ikan berdasarkan id_harga
     public void hapusharga(int idHarga) {
         try {
             String sqlhapus = "DELETE FROM harga_ikan WHERE id_harga = ?";
@@ -309,7 +405,6 @@ public class LogicCrud {
         }
     }
 
-// Menghapus data stok ikan berdasarkan id_stok
     public void hapusstok(int idStok) {
         try {
             String sqlhapus = "DELETE FROM stok_ikan WHERE id_stok = ?";
@@ -325,40 +420,71 @@ public class LogicCrud {
         }
     }
 
-// Menghapus data kematian ikan berdasarkan id_kematian
     public void hapuskematian(int idKematian) {
         try {
-            String sqlhapus = "DELETE FROM kematian_ikan WHERE id_kematian = ?";
+            int idKolamLama = 0;
+            int jumlahLama = 0;
+            String sqlLama = "SELECT id_kolam, jumlah_ikan FROM kematian_ikan WHERE id_kematian = ?";
+            PreparedStatement psLama = this.koneksi.prepareStatement(sqlLama);
+            psLama.setInt(1, idKematian);
+            ResultSet rsLama = psLama.executeQuery();
+            if (rsLama.next()) {
+                idKolamLama = rsLama.getInt("id_kolam");
+                jumlahLama = rsLama.getInt("jumlah_ikan");
+            }
+            rsLama.close();
+            psLama.close();
 
+            String sqlhapus = "DELETE FROM kematian_ikan WHERE id_kematian = ?";
             PreparedStatement hapus = this.koneksi.prepareStatement(sqlhapus);
             hapus.setInt(1, idKematian);
-
             hapus.executeUpdate();
-            JOptionPane.showMessageDialog(null, "Data kematian ikan berhasil dihapus coy!");
+            hapus.close();
+
+            if (idKolamLama > 0) {
+                ubahStokByIdKolam(idKolamLama, jumlahLama);
+            }
+
+            JOptionPane.showMessageDialog(null, "Data kematian ikan berhasil dihapus & stok dikembalikan!");
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e.getMessage());
             System.out.println("Data kematian ikan gagal dihapus coy!");
         }
     }
 
-// Menghapus data transaksi berdasarkan id_transaksi
     public void hapustransaksi(int idTransaksi) {
         try {
-            String sqlhapus = "DELETE FROM transaksi WHERE id_transaksi = ?";
+            int idStokLama = 0;
+            double jumlahKgLama = 0;
+            String sqlLama = "SELECT id_stok, jumlah_kg FROM transaksi WHERE id_transaksi = ?";
+            PreparedStatement psLama = this.koneksi.prepareStatement(sqlLama);
+            psLama.setInt(1, idTransaksi);
+            ResultSet rsLama = psLama.executeQuery();
+            if (rsLama.next()) {
+                idStokLama = rsLama.getInt("id_stok");
+                jumlahKgLama = rsLama.getDouble("jumlah_kg");
+            }
+            rsLama.close();
+            psLama.close();
 
+            String sqlhapus = "DELETE FROM transaksi WHERE id_transaksi = ?";
             PreparedStatement hapus = this.koneksi.prepareStatement(sqlhapus);
             hapus.setInt(1, idTransaksi);
-
             hapus.executeUpdate();
-            JOptionPane.showMessageDialog(null, "Data transaksi berhasil dihapus coy!");
+            hapus.close();
+
+            if (idStokLama > 0) {
+                ubahStokByIdStok(idStokLama, konversiKgKeEkor(jumlahKgLama));
+            }
+
+            JOptionPane.showMessageDialog(null, "Data transaksi berhasil dihapus & stok dikembalikan!");
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, e.getMessage());
             System.out.println("Data transaksi gagal dihapus coy!");
         }
     }
 
-// ==================== READ / TAMPIL DATA ====================
-// Menampilkan semua data KOLAM ke komponen Table
+    // ==================== READ / TAMPIL DATA ====================
     public void tampilKolam(JTable tabel) {
         DefaultTableModel model = new DefaultTableModel();
         model.addColumn("ID Kolam");
@@ -385,7 +511,6 @@ public class LogicCrud {
         }
     }
 
-    // Menampilkan semua data HARGA ikan ke komponen Table
     public void tampilHarga(JTable tabel) {
         DefaultTableModel model = new DefaultTableModel();
         model.addColumn("ID Harga");
@@ -414,7 +539,6 @@ public class LogicCrud {
         }
     }
 
-// Menampilkan semua data USER ke komponen Table
     public void tampilUser(JTable tabel) {
         DefaultTableModel model = new DefaultTableModel();
         model.addColumn("ID User");
@@ -447,7 +571,6 @@ public class LogicCrud {
         }
     }
 
-// Mengisi JComboBox dengan format "id_kolam - nama_kolam"
     public void isiComboKolam(JComboBox<String> combo) {
         combo.removeAllItems();
         try {
@@ -468,7 +591,6 @@ public class LogicCrud {
         }
     }
 
-// Menampilkan data STOK_IKAN beserta nama_kolam ke Table
     public void tampilStok(JTable tabel) {
         DefaultTableModel model = new DefaultTableModel();
         model.addColumn("ID Stok");
@@ -505,7 +627,6 @@ public class LogicCrud {
         }
     }
 
-// Menampilkan data KEMATIAN_IKAN beserta nama_kolam ke Table
     public void tampilKematian(JTable tabel) {
         DefaultTableModel model = new DefaultTableModel();
         model.addColumn("ID Kematian");
@@ -542,7 +663,6 @@ public class LogicCrud {
         }
     }
 
-// Mengisi JComboBox stok dengan format "id_stok - Kolam id_kolam (sisa jumlah_ikan)"
     public void isiComboStok(JComboBox<String> combo) {
         combo.removeAllItems();
         try {
@@ -563,7 +683,6 @@ public class LogicCrud {
         }
     }
 
-// Menampilkan data transaksi ke JTable sesuai kolom asli tabel transaksi
     public void tampilTransaksi(JTable tabel) {
         DefaultTableModel model = new DefaultTableModel();
         model.addColumn("ID Transaksi");
@@ -604,29 +723,7 @@ public class LogicCrud {
         }
     }
 
-    public void isiComboHarga(JComboBox<String> combo) {
-        combo.removeAllItems();
-        try {
-            String sqlharga = "SELECT id_harga, harga_perkg, tanggal_berlaku FROM harga_ikan ORDER BY id_harga ASC";
-            PreparedStatement ambil = this.koneksi.prepareStatement(sqlharga);
-            ResultSet hasil = ambil.executeQuery();
-
-            while (hasil.next()) {
-                String item = hasil.getInt("id_harga") + " - Rp " + hasil.getDouble("harga_perkg") + " (" + hasil.getString("tanggal_berlaku") + ")";
-                combo.addItem(item);
-            }
-
-            hasil.close();
-            ambil.close();
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(null, e.getMessage());
-            System.out.println("Gagal memuat daftar harga ikan!");
-        }
-    }
-    
-// ==================== LOGIN ====================
-// Mengecek username dan password, lalu mengembalikan role ("admin" atau "karyawan")
-
+    // ==================== LOGIN ====================
     public String cekLogin(String username, String password) {
         String role = "";
         try {
@@ -648,5 +745,4 @@ public class LogicCrud {
         }
         return role;
     }
-
 }

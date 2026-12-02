@@ -72,37 +72,53 @@ public class formKematian extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Traditional Arabic", 1, 18)); // NOI18N
         jLabel1.setText("CATATAN KEMATIAN IKAN - APLIKASI PERIKANAN");
 
+        jLabel2.setFont(new java.awt.Font("Traditional Arabic", 0, 12)); // NOI18N
         jLabel2.setText("id Kematian");
 
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 2, 10)); // NOI18N
+        txtIdKematian.setFont(new java.awt.Font("Traditional Arabic", 0, 12)); // NOI18N
+
+        jLabel3.setFont(new java.awt.Font("Traditional Arabic", 2, 10)); // NOI18N
         jLabel3.setText("isi saat Edit/Hapus");
 
+        jLabel4.setFont(new java.awt.Font("Traditional Arabic", 0, 12)); // NOI18N
         jLabel4.setText("Kolam");
 
+        cmbKolam.setFont(new java.awt.Font("Traditional Arabic", 0, 12)); // NOI18N
         cmbKolam.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
+        jLabel5.setFont(new java.awt.Font("Traditional Arabic", 0, 12)); // NOI18N
         jLabel5.setText("Jumlah Mati (Ekor)");
 
+        txtJumlahMati.setFont(new java.awt.Font("Traditional Arabic", 0, 12)); // NOI18N
+
+        txtTanggalCatat.setFont(new java.awt.Font("Traditional Arabic", 0, 12)); // NOI18N
+
+        jLabel6.setFont(new java.awt.Font("Traditional Arabic", 0, 12)); // NOI18N
         jLabel6.setText("Tanggal Catat");
 
-        jLabel7.setFont(new java.awt.Font("Segoe UI", 2, 10)); // NOI18N
+        jLabel7.setFont(new java.awt.Font("Traditional Arabic", 2, 10)); // NOI18N
         jLabel7.setText("YYYY-MM-DD HH:MM:SS");
 
+        btnSimpan.setFont(new java.awt.Font("Traditional Arabic", 1, 12)); // NOI18N
         btnSimpan.setText("Simpan");
         btnSimpan.addActionListener(this::btnSimpanActionPerformed);
 
+        btnEdit.setFont(new java.awt.Font("Traditional Arabic", 1, 12)); // NOI18N
         btnEdit.setText("Edit");
         btnEdit.addActionListener(this::btnEditActionPerformed);
 
+        btnHapus.setFont(new java.awt.Font("Traditional Arabic", 1, 12)); // NOI18N
         btnHapus.setText("Hapus");
         btnHapus.addActionListener(this::btnHapusActionPerformed);
 
+        btnBersihkan.setFont(new java.awt.Font("Traditional Arabic", 1, 12)); // NOI18N
         btnBersihkan.setText("Bersikan");
         btnBersihkan.addActionListener(this::btnBersihkanActionPerformed);
 
+        tblKematian.setFont(new java.awt.Font("Traditional Arabic", 0, 12)); // NOI18N
         tblKematian.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -153,7 +169,7 @@ public class formKematian extends javax.swing.JFrame {
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(btnBersihkan)))
                         .addGap(18, 18, 18)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 637, Short.MAX_VALUE)))
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 626, Short.MAX_VALUE)))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
@@ -188,7 +204,7 @@ public class formKematian extends javax.swing.JFrame {
                             .addComponent(btnHapus, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(btnBersihkan, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(0, 0, Short.MAX_VALUE))
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 525, Short.MAX_VALUE))
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 521, Short.MAX_VALUE))
                 .addContainerGap())
         );
 

@@ -62,31 +62,39 @@ public class formUtama extends javax.swing.JFrame {
         btnLogout = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setBackground(new java.awt.Color(102, 255, 255));
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Traditional Arabic", 1, 18)); // NOI18N
         jLabel1.setText("MENU UTAMA - APLIKASI PERIKANAN");
 
+        lblStatus.setFont(new java.awt.Font("Traditional Arabic", 0, 12)); // NOI18N
         lblStatus.setText("Status: -");
 
+        btnUser.setFont(new java.awt.Font("Traditional Arabic", 1, 12)); // NOI18N
         btnUser.setText("Kelola User");
         btnUser.addActionListener(this::btnUserActionPerformed);
 
+        btnKolam.setFont(new java.awt.Font("Traditional Arabic", 1, 12)); // NOI18N
         btnKolam.setText("Data Kolam");
         btnKolam.addActionListener(this::btnKolamActionPerformed);
 
+        btnHarga.setFont(new java.awt.Font("Traditional Arabic", 1, 12)); // NOI18N
         btnHarga.setText("Harga Ikan");
         btnHarga.addActionListener(this::btnHargaActionPerformed);
 
+        btnStok.setFont(new java.awt.Font("Traditional Arabic", 1, 12)); // NOI18N
         btnStok.setText("Stok Ikan");
         btnStok.addActionListener(this::btnStokActionPerformed);
 
+        btnKematian.setFont(new java.awt.Font("Traditional Arabic", 1, 12)); // NOI18N
         btnKematian.setText("Kematian Ikan");
         btnKematian.addActionListener(this::btnKematianActionPerformed);
 
+        btnTransaksi.setFont(new java.awt.Font("Traditional Arabic", 1, 12)); // NOI18N
         btnTransaksi.setText("Transaksi Penjualan");
         btnTransaksi.addActionListener(this::btnTransaksiActionPerformed);
 
-        btnLogout.setFont(new java.awt.Font("Segoe UI", 3, 8)); // NOI18N
+        btnLogout.setFont(new java.awt.Font("Traditional Arabic", 3, 8)); // NOI18N
         btnLogout.setForeground(new java.awt.Color(255, 0, 0));
         btnLogout.setText("Logout");
         btnLogout.addActionListener(this::btnLogoutActionPerformed);
@@ -101,7 +109,7 @@ public class formUtama extends javax.swing.JFrame {
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addComponent(btnStok, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(btnKematian, javax.swing.GroupLayout.DEFAULT_SIZE, 138, Short.MAX_VALUE)
+                        .addComponent(btnKematian, javax.swing.GroupLayout.DEFAULT_SIZE, 133, Short.MAX_VALUE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(btnTransaksi)
                         .addGap(33, 33, 33))
@@ -133,7 +141,7 @@ public class formUtama extends javax.swing.JFrame {
                 .addComponent(lblStatus)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnLogout)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 30, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 21, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(btnHarga, javax.swing.GroupLayout.DEFAULT_SIZE, 58, Short.MAX_VALUE)
                     .addComponent(btnKolam, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
