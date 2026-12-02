@@ -384,166 +384,249 @@ public class LogicCrud {
             System.out.println("Gagal menampilkan data kolam!");
         }
     }
-    
+
     // Menampilkan semua data HARGA ikan ke komponen Table
-public void tampilHarga(JTable tabel) {
-    DefaultTableModel model = new DefaultTableModel();
-    model.addColumn("ID Harga");
-    model.addColumn("Harga per Kg");
-    model.addColumn("Tanggal Berlaku");
-    
-    try {
-        String sqltampil = "SELECT * FROM harga_ikan ORDER BY id_harga ASC";
-        PreparedStatement ambil = this.koneksi.prepareStatement(sqltampil);
-        ResultSet hasil = ambil.executeQuery();
-        
-        while (hasil.next()) {
-            model.addRow(new Object[]{
-                hasil.getInt("id_harga"),
-                hasil.getDouble("harga_perkg"),
-                hasil.getString("tanggal_berlaku")
-            });
+    public void tampilHarga(JTable tabel) {
+        DefaultTableModel model = new DefaultTableModel();
+        model.addColumn("ID Harga");
+        model.addColumn("Harga per Kg");
+        model.addColumn("Tanggal Berlaku");
+
+        try {
+            String sqltampil = "SELECT * FROM harga_ikan ORDER BY id_harga ASC";
+            PreparedStatement ambil = this.koneksi.prepareStatement(sqltampil);
+            ResultSet hasil = ambil.executeQuery();
+
+            while (hasil.next()) {
+                model.addRow(new Object[]{
+                    hasil.getInt("id_harga"),
+                    hasil.getDouble("harga_perkg"),
+                    hasil.getString("tanggal_berlaku")
+                });
+            }
+
+            tabel.setModel(model);
+            hasil.close();
+            ambil.close();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, e.getMessage());
+            System.out.println("Gagal menampilkan data harga ikan!");
         }
-        
-        tabel.setModel(model);
-        hasil.close();
-        ambil.close();
-    } catch (Exception e) {
-        JOptionPane.showMessageDialog(null, e.getMessage());
-        System.out.println("Gagal menampilkan data harga ikan!");
     }
-}
 
 // Menampilkan semua data USER ke komponen Table
-public void tampilUser(JTable tabel) {
-    DefaultTableModel model = new DefaultTableModel();
-    model.addColumn("ID User");
-    model.addColumn("Nama");
-    model.addColumn("Username");
-    model.addColumn("Password");
-    model.addColumn("Role");
-    
-    try {
-        String sqltampil = "SELECT * FROM users ORDER BY id_users ASC";
-        PreparedStatement ambil = this.koneksi.prepareStatement(sqltampil);
-        ResultSet hasil = ambil.executeQuery();
-        
-        while (hasil.next()) {
-            model.addRow(new Object[]{
-                hasil.getInt("id_users"),
-                hasil.getString("nama"),
-                hasil.getString("username"),
-                hasil.getString("password"),
-                hasil.getString("role")
-            });
+    public void tampilUser(JTable tabel) {
+        DefaultTableModel model = new DefaultTableModel();
+        model.addColumn("ID User");
+        model.addColumn("Nama");
+        model.addColumn("Username");
+        model.addColumn("Password");
+        model.addColumn("Role");
+
+        try {
+            String sqltampil = "SELECT * FROM users ORDER BY id_users ASC";
+            PreparedStatement ambil = this.koneksi.prepareStatement(sqltampil);
+            ResultSet hasil = ambil.executeQuery();
+
+            while (hasil.next()) {
+                model.addRow(new Object[]{
+                    hasil.getInt("id_users"),
+                    hasil.getString("nama"),
+                    hasil.getString("username"),
+                    hasil.getString("password"),
+                    hasil.getString("role")
+                });
+            }
+
+            tabel.setModel(model);
+            hasil.close();
+            ambil.close();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, e.getMessage());
+            System.out.println("Gagal menampilkan data user!");
         }
-        
-        tabel.setModel(model);
-        hasil.close();
-        ambil.close();
-    } catch (Exception e) {
-        JOptionPane.showMessageDialog(null, e.getMessage());
-        System.out.println("Gagal menampilkan data user!");
     }
-}
 
 // Mengisi JComboBox dengan format "id_kolam - nama_kolam"
-public void isiComboKolam(JComboBox<String> combo) {
-    combo.removeAllItems();
-    try {
-        String sqlkolam = "SELECT id_kolam, nama_kolam FROM kolam ORDER BY id_kolam ASC";
-        PreparedStatement ambil = this.koneksi.prepareStatement(sqlkolam);
-        ResultSet hasil = ambil.executeQuery();
-        
-        while (hasil.next()) {
-            String item = hasil.getInt("id_kolam") + " - " + hasil.getString("nama_kolam");
-            combo.addItem(item);
+    public void isiComboKolam(JComboBox<String> combo) {
+        combo.removeAllItems();
+        try {
+            String sqlkolam = "SELECT id_kolam, nama_kolam FROM kolam ORDER BY id_kolam ASC";
+            PreparedStatement ambil = this.koneksi.prepareStatement(sqlkolam);
+            ResultSet hasil = ambil.executeQuery();
+
+            while (hasil.next()) {
+                String item = hasil.getInt("id_kolam") + " - " + hasil.getString("nama_kolam");
+                combo.addItem(item);
+            }
+
+            hasil.close();
+            ambil.close();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, e.getMessage());
+            System.out.println("Gagal memuat daftar kolam!");
         }
-        
-        hasil.close();
-        ambil.close();
-    } catch (Exception e) {
-        JOptionPane.showMessageDialog(null, e.getMessage());
-        System.out.println("Gagal memuat daftar kolam!");
     }
-}
 
 // Menampilkan data STOK_IKAN beserta nama_kolam ke Table
-public void tampilStok(JTable tabel) {
-    DefaultTableModel model = new DefaultTableModel();
-    model.addColumn("ID Stok");
-    model.addColumn("ID Kolam");
-    model.addColumn("Nama Kolam");
-    model.addColumn("Jumlah Ikan");
-    model.addColumn("Tanggal Update");
-    
-    try {
-        String sqltampil = "SELECT stok_ikan.id_stok, stok_ikan.id_kolam, kolam.nama_kolam, "
-                       + "stok_ikan.jumlah_ikan, stok_ikan.tanggal_update "
-                       + "FROM stok_ikan "
-                       + "LEFT JOIN kolam ON stok_ikan.id_kolam = kolam.id_kolam "
-                       + "ORDER BY stok_ikan.id_stok ASC";
-        PreparedStatement ambil = this.koneksi.prepareStatement(sqltampil);
-        ResultSet hasil = ambil.executeQuery();
-        
-        while (hasil.next()) {
-            model.addRow(new Object[]{
-                hasil.getInt("id_stok"),
-                hasil.getInt("id_kolam"),
-                hasil.getString("nama_kolam"),
-                hasil.getInt("jumlah_ikan"),
-                hasil.getString("tanggal_update")
-            });
+    public void tampilStok(JTable tabel) {
+        DefaultTableModel model = new DefaultTableModel();
+        model.addColumn("ID Stok");
+        model.addColumn("ID Kolam");
+        model.addColumn("Nama Kolam");
+        model.addColumn("Jumlah Ikan");
+        model.addColumn("Tanggal Update");
+
+        try {
+            String sqltampil = "SELECT stok_ikan.id_stok, stok_ikan.id_kolam, kolam.nama_kolam, "
+                    + "stok_ikan.jumlah_ikan, stok_ikan.tanggal_update "
+                    + "FROM stok_ikan "
+                    + "LEFT JOIN kolam ON stok_ikan.id_kolam = kolam.id_kolam "
+                    + "ORDER BY stok_ikan.id_stok ASC";
+            PreparedStatement ambil = this.koneksi.prepareStatement(sqltampil);
+            ResultSet hasil = ambil.executeQuery();
+
+            while (hasil.next()) {
+                model.addRow(new Object[]{
+                    hasil.getInt("id_stok"),
+                    hasil.getInt("id_kolam"),
+                    hasil.getString("nama_kolam"),
+                    hasil.getInt("jumlah_ikan"),
+                    hasil.getString("tanggal_update")
+                });
+            }
+
+            tabel.setModel(model);
+            hasil.close();
+            ambil.close();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, e.getMessage());
+            System.out.println("Gagal menampilkan data stok ikan!");
         }
-        
-        tabel.setModel(model);
-        hasil.close();
-        ambil.close();
-    } catch (Exception e) {
-        JOptionPane.showMessageDialog(null, e.getMessage());
-        System.out.println("Gagal menampilkan data stok ikan!");
     }
-}
 
 // Menampilkan data KEMATIAN_IKAN beserta nama_kolam ke Table
-public void tampilKematian(JTable tabel) {
-    DefaultTableModel model = new DefaultTableModel();
-    model.addColumn("ID Kematian");
-    model.addColumn("ID Kolam");
-    model.addColumn("Nama Kolam");
-    model.addColumn("Jumlah Ikan Mati");
-    model.addColumn("Tanggal");
-    
-    try {
-        String sqltampil = "SELECT kematian_ikan.id_kematian, kematian_ikan.id_kolam, kolam.nama_kolam, "
-                       + "kematian_ikan.jumlah_ikan, kematian_ikan.tanggal "
-                       + "FROM kematian_ikan "
-                       + "LEFT JOIN kolam ON kematian_ikan.id_kolam = kolam.id_kolam "
-                       + "ORDER BY kematian_ikan.id_kematian ASC";
-        PreparedStatement ambil = this.koneksi.prepareStatement(sqltampil);
-        ResultSet hasil = ambil.executeQuery();
-        
-        while (hasil.next()) {
-            model.addRow(new Object[]{
-                hasil.getInt("id_kematian"),
-                hasil.getInt("id_kolam"),
-                hasil.getString("nama_kolam"),
-                hasil.getInt("jumlah_ikan"),
-                hasil.getString("tanggal")
-            });
-        }
-        
-        tabel.setModel(model);
-        hasil.close();
-        ambil.close();
-    } catch (Exception e) {
-        JOptionPane.showMessageDialog(null, e.getMessage());
-        System.out.println("Gagal menampilkan data kematian ikan!");
-    }
-}
+    public void tampilKematian(JTable tabel) {
+        DefaultTableModel model = new DefaultTableModel();
+        model.addColumn("ID Kematian");
+        model.addColumn("ID Kolam");
+        model.addColumn("Nama Kolam");
+        model.addColumn("Jumlah Ikan Mati");
+        model.addColumn("Tanggal");
 
+        try {
+            String sqltampil = "SELECT kematian_ikan.id_kematian, kematian_ikan.id_kolam, kolam.nama_kolam, "
+                    + "kematian_ikan.jumlah_ikan, kematian_ikan.tanggal "
+                    + "FROM kematian_ikan "
+                    + "LEFT JOIN kolam ON kematian_ikan.id_kolam = kolam.id_kolam "
+                    + "ORDER BY kematian_ikan.id_kematian ASC";
+            PreparedStatement ambil = this.koneksi.prepareStatement(sqltampil);
+            ResultSet hasil = ambil.executeQuery();
+
+            while (hasil.next()) {
+                model.addRow(new Object[]{
+                    hasil.getInt("id_kematian"),
+                    hasil.getInt("id_kolam"),
+                    hasil.getString("nama_kolam"),
+                    hasil.getInt("jumlah_ikan"),
+                    hasil.getString("tanggal")
+                });
+            }
+
+            tabel.setModel(model);
+            hasil.close();
+            ambil.close();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, e.getMessage());
+            System.out.println("Gagal menampilkan data kematian ikan!");
+        }
+    }
+
+// Mengisi JComboBox stok dengan format "id_stok - Kolam id_kolam (sisa jumlah_ikan)"
+    public void isiComboStok(JComboBox<String> combo) {
+        combo.removeAllItems();
+        try {
+            String sqlstok = "SELECT id_stok, id_kolam, jumlah_ikan FROM stok_ikan ORDER BY id_stok ASC";
+            PreparedStatement ambil = this.koneksi.prepareStatement(sqlstok);
+            ResultSet hasil = ambil.executeQuery();
+
+            while (hasil.next()) {
+                String item = hasil.getInt("id_stok") + " - Kolam " + hasil.getInt("id_kolam") + " (" + hasil.getInt("jumlah_ikan") + " ekor)";
+                combo.addItem(item);
+            }
+
+            hasil.close();
+            ambil.close();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, e.getMessage());
+            System.out.println("Gagal memuat daftar stok!");
+        }
+    }
+
+// Menampilkan data transaksi ke JTable sesuai kolom asli tabel transaksi
+    public void tampilTransaksi(JTable tabel) {
+        DefaultTableModel model = new DefaultTableModel();
+        model.addColumn("ID Transaksi");
+        model.addColumn("ID User");
+        model.addColumn("ID Stok");
+        model.addColumn("ID Harga");
+        model.addColumn("ID Kolam");
+        model.addColumn("Tanggal");
+        model.addColumn("Jumlah (Kg)");
+        model.addColumn("Harga");
+        model.addColumn("Total");
+
+        try {
+            String sqltampil = "SELECT * FROM transaksi ORDER BY id_transaksi ASC";
+            PreparedStatement ambil = this.koneksi.prepareStatement(sqltampil);
+            ResultSet hasil = ambil.executeQuery();
+
+            while (hasil.next()) {
+                model.addRow(new Object[]{
+                    hasil.getInt("id_transaksi"),
+                    hasil.getInt("id_users"),
+                    hasil.getInt("id_stok"),
+                    hasil.getInt("id_harga"),
+                    hasil.getInt("id_kolam"),
+                    hasil.getString("tanggal"),
+                    hasil.getDouble("jumlah_kg"),
+                    hasil.getDouble("harga"),
+                    hasil.getDouble("total")
+                });
+            }
+
+            tabel.setModel(model);
+            hasil.close();
+            ambil.close();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, e.getMessage());
+            System.out.println("Gagal menampilkan data transaksi!");
+        }
+    }
+
+    public void isiComboHarga(JComboBox<String> combo) {
+        combo.removeAllItems();
+        try {
+            String sqlharga = "SELECT id_harga, harga_perkg, tanggal_berlaku FROM harga_ikan ORDER BY id_harga ASC";
+            PreparedStatement ambil = this.koneksi.prepareStatement(sqlharga);
+            ResultSet hasil = ambil.executeQuery();
+
+            while (hasil.next()) {
+                String item = hasil.getInt("id_harga") + " - Rp " + hasil.getDouble("harga_perkg") + " (" + hasil.getString("tanggal_berlaku") + ")";
+                combo.addItem(item);
+            }
+
+            hasil.close();
+            ambil.close();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, e.getMessage());
+            System.out.println("Gagal memuat daftar harga ikan!");
+        }
+    }
+    
 // ==================== LOGIN ====================
 // Mengecek username dan password, lalu mengembalikan role ("admin" atau "karyawan")
+
     public String cekLogin(String username, String password) {
         String role = "";
         try {

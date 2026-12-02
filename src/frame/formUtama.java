@@ -175,17 +175,17 @@ public class formUtama extends javax.swing.JFrame {
 
     private void btnStokActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnStokActionPerformed
 
-      new formStok().setVisible(true);
+        new formStok().setVisible(true);
     }//GEN-LAST:event_btnStokActionPerformed
 
     private void btnKematianActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKematianActionPerformed
 
-       new formKematian().setVisible(true);
+        new formKematian().setVisible(true);
     }//GEN-LAST:event_btnKematianActionPerformed
 
     private void btnTransaksiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTransaksiActionPerformed
 
-        JOptionPane.showMessageDialog(null, "Membuka form Kelola Transaksi...");
+        new formTransaksi().setVisible(true);
     }//GEN-LAST:event_btnTransaksiActionPerformed
 
     /**
