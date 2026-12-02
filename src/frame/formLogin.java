@@ -46,12 +46,12 @@ public class formLogin extends javax.swing.JFrame {
         jLabel2.setFont(new java.awt.Font("Traditional Arabic", 0, 12)); // NOI18N
         jLabel2.setText("Username");
 
-        txtUsername.setFont(new java.awt.Font("Traditional Arabic", 0, 10)); // NOI18N
+        txtUsername.setFont(new java.awt.Font("Traditional Arabic", 0, 12)); // NOI18N
 
         jLabel3.setFont(new java.awt.Font("Traditional Arabic", 0, 12)); // NOI18N
         jLabel3.setText("Password");
 
-        txtPassword.setFont(new java.awt.Font("Traditional Arabic", 0, 10)); // NOI18N
+        txtPassword.setFont(new java.awt.Font("Traditional Arabic", 0, 12)); // NOI18N
 
         btnLogin.setFont(new java.awt.Font("Traditional Arabic", 0, 12)); // NOI18N
         btnLogin.setText("Login");
@@ -87,13 +87,13 @@ public class formLogin extends javax.swing.JFrame {
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap(39, Short.MAX_VALUE)
+                .addContainerGap(35, Short.MAX_VALUE)
                 .addComponent(jLabel1)
                 .addGap(33, 33, 33)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtUsername, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel2))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 14, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 12, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(txtPassword, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel3))
