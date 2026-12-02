@@ -7,6 +7,9 @@ public class PerikananAzkaaMuhammadSuta_2410010057 {
    public static void main(String[] args) {
     LogicCrud crud = new LogicCrud();
     
+    
+    
+    
 //========SIMPAN========
 //=====simpanuser=====
     //crud.simpanuser("Azkaa", "azkaa", "171717", "admin");
